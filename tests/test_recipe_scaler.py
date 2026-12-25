@@ -269,5 +269,17 @@ class CliTests(unittest.TestCase):
         self.assertEqual(code, 1)
 
 
+class TestFluidOunces(unittest.TestCase):
+    def test_volume_aliases_and_mass(self):
+        for unit in ("fl oz", "FL  OZ", "fl-oz", "floz"):
+            with self.subTest(unit=unit):
+                self.assertEqual(
+                    scale_ingredient(f"1 1/2 {unit} lemon juice", 2, units="metric"),
+                    scale_ingredient("3 floz lemon juice", 1, units="metric"),
+                )
+        self.assertEqual(scale_ingredient("2 fl oz milk", 1, units="metric"), "59 1/4 ml milk")
+        self.assertEqual(scale_ingredient("2 oz flour", 1, units="metric"), "56 3/4 g flour")
+
+
 if __name__ == "__main__":
     unittest.main()

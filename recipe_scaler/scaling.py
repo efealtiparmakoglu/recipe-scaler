@@ -95,7 +95,7 @@ UNIT_WORDS = ("pinch", "pinches", "clove", "cloves", "slice", "slices",
               "can", "cans", "egg", "eggs", "stick", "sticks", "bunch",
               "bunches", "sprig", "sprigs", "head", "heads", "package",
               "packages", "piece", "pieces", "handful", "quart", "quarts",
-              "pint", "pints", "gallon", "gallons", "fl", "floz", "fl-oz")
+              "pint", "pints", "gallon", "gallons", "floz")
 
 
 def scale_ingredient(text, factor, style="fractions", units="original"):
@@ -113,6 +113,7 @@ def scale_ingredient(text, factor, style="fractions", units="original"):
 
     value, unit = None, ""
     # try "amount unit" first, so '2 cups' is a volume, not a bare count
+    rest = re.sub(r"^fl(?:\s+|-)oz(?=\s|$)", "floz", rest, flags=re.IGNORECASE)
     first_word = rest.split(" ", 1)[0]
     if first_word.lower().strip(",") in UNIT_WORDS:
         try:
